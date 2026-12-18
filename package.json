@@ -1,6 +1,6 @@
 {
   "name": "gladys-smart-oil-gauge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Smart Oil Gauge integration for Gladys Assistant: heating oil tank levels from the Smart Oil Gauge cloud.",
   "type": "module",

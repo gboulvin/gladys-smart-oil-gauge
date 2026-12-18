@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
 ### Added
 
 - First version of the Smart Oil Gauge integration: sign in to the Smart Oil Gauge cloud with the account e-mail and password, one device per tank (level %, volume in liters, gauge battery), polled at the user's refresh interval.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - `@gladysassistant/integration-sdk` checked: 0.16.1 is already the latest version.
 
-[Unreleased]: https://github.com/gboulvin/gladys-smart-oil-gauge/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-smart-oil-gauge/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-smart-oil-gauge/releases/tag/v1.1.0
