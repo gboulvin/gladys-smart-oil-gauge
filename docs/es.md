@@ -1,21 +1,29 @@
 # Smart Oil Gauge
 
-Integración de Smart Oil Gauge para Gladys Assistant.
+Controla el nivel de tus depósitos de gasóleo con Smart Oil Gauge.
 
 ## Instalación
 
-1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
-2. Busque **Smart Oil Gauge** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+1. En Gladys, abre **Integraciones** y luego la tienda de integraciones externas.
+2. Busca **Smart Oil Gauge** y haz clic en **Instalar**.
+3. Espera a que arranque el contenedor: la integración aparece en la lista.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+Abre la pestaña **Configuración** e introduce el **correo** y la **contraseña** de tu cuenta Smart Oil Gauge (la de app.smartoilgauge.com; el servicio no tiene clave de API). Otros ajustes: el intervalo de actualización (el medidor envía datos cada hora aproximadamente, 3600 s por defecto) y el umbral de nivel bajo (20 % por defecto). **Probar la conexión** comprueba tu cuenta.
 
 ## Uso
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+Abre la pestaña **Descubrimiento** y añade los depósitos encontrados: cada uno se convierte en un dispositivo con el nivel de gasóleo (%), el volumen (litros, convertidos desde los galones del servicio) y la batería del medidor (buena = 100 %, correcta = 50 %, baja = 10 %). Los valores vienen de la nube: la integración necesita Internet y no accede a la red local (transporte: nube). El servicio no se limita a ciertos países.
+
+## Escenas y paneles
+
+**Disparadores**: _Nivel de depósito bajo_ (un depósito baja del umbral; variables: nombre, nivel, volumen) y _Medidor sin conexión_ (el servicio lo ve sin conexión). Cada uno se activa una vez por cambio, con filtro por depósito.
+
+**Acción**: _Actualizar los niveles_ lee la nube ahora; salidas: número de depósitos y nivel más bajo.
+
+**Widget**: _Depósitos de gasóleo_ muestra un medidor por depósito, el estado, la última lectura y el volumen, con botón de actualizar.
 
 ## Ayuda
 
-¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-smart-oil-gauge/issues).
+¿Una pregunta o un problema? Pregunta en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abre una issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-smart-oil-gauge/issues).

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f2a43"/>
+      <stop offset="1" stop-color="#1b4b72"/>
+    </linearGradient>
+    <clipPath id="tank"><rect x="110" y="150" width="260" height="240" rx="110"/></clipPath>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- Horizontal oil tank, filled at 60 % -->
+  <rect x="110" y="150" width="260" height="240" rx="110" fill="#0a1d2f" stroke="#e8eef4" stroke-width="8"/>
+  <g clip-path="url(#tank)">
+    <rect x="110" y="246" width="260" height="144" fill="#f5a623"/>
+    <rect x="110" y="246" width="260" height="10" fill="#ffc857"/>
+  </g>
+  <rect x="110" y="150" width="260" height="240" rx="110" fill="none" stroke="#e8eef4" stroke-width="8"/>
+  <rect x="215" y="124" width="50" height="26" rx="6" fill="#e8eef4"/>
+  <rect x="150" y="390" width="16" height="36" fill="#e8eef4"/>
+  <rect x="314" y="390" width="16" height="36" fill="#e8eef4"/>
+  <text x="440" y="250" font-family="DejaVu Sans, Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff">Smart</text>
+  <text x="440" y="320" font-family="DejaVu Sans, Arial, sans-serif" font-size="64" font-weight="700" fill="#f5a623">Oil Gauge</text>
+  <text x="442" y="368" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#b9cde0">Niveau des cuves de fioul</text>
+</svg>

@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Smart Oil Gauge integration, created from the Gladys JavaScript template.
+- First version of the Smart Oil Gauge integration: sign in to the Smart Oil Gauge cloud with the account e-mail and password, one device per tank (level %, volume in liters, gauge battery), polled at the user's refresh interval.
+- Scene triggers `tank_low` and `gauge_offline`, scene action `refresh_tanks`, dashboard widget `tank_levels`, and a "Test the connection" button.
+- Manifest texts, documentation and messages in English, French, German and Spanish; new cover image.
+
+### Removed
+
+- The template's demo devices (weather station, plug, light, switch, motion sensor, camera) and the Open-Meteo example, with their manifest entries, tests and documentation.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked: 0.16.1 is already the latest version.
 
 [Unreleased]: https://github.com/gboulvin/gladys-smart-oil-gauge/commits/main

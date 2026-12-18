@@ -3,177 +3,307 @@
   "type": "device",
   "name": "Smart Oil Gauge",
   "description": {
-    "en": "Niveau des cuves de fioul",
-    "fr": "Intégration Smart Oil Gauge pour Gladys Assistant.",
-    "de": "Smart Oil Gauge-Integration für Gladys Assistant.",
-    "es": "Integración de Smart Oil Gauge para Gladys Assistant."
+    "en": "Monitor your heating oil tank levels from the Smart Oil Gauge cloud",
+    "fr": "Suivez le niveau de vos cuves de fioul via le cloud Smart Oil Gauge",
+    "de": "Heizöl-Tankstand über die Smart-Oil-Gauge-Cloud überwachen",
+    "es": "Controla el nivel de tus depósitos de gasóleo con Smart Oil Gauge"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-smart-oil-gauge:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-smart-oil-gauge/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the e-mail and password of your Smart Oil Gauge account (app.smartoilgauge.com). The service has no API key.",
+        "fr": "Connectez-vous avec l'e-mail et le mot de passe de votre compte Smart Oil Gauge (app.smartoilgauge.com). Le service n'a pas de clé d'API.",
+        "de": "Melde dich mit E-Mail und Passwort deines Smart-Oil-Gauge-Kontos an (app.smartoilgauge.com). Der Dienst hat keinen API-Schlüssel.",
+        "es": "Inicia sesión con el correo y la contraseña de tu cuenta Smart Oil Gauge (app.smartoilgauge.com). El servicio no tiene clave de API."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://app.smartoilgauge.com/login.php",
+          "label": {
+            "en": "Smart Oil Gauge web app",
+            "fr": "Application web Smart Oil Gauge",
+            "de": "Smart-Oil-Gauge-Webapp",
+            "es": "Aplicación web de Smart Oil Gauge"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "E-mail of your Smart Oil Gauge account.",
+        "fr": "E-mail de votre compte Smart Oil Gauge.",
+        "de": "E-Mail deines Smart-Oil-Gauge-Kontos.",
+        "es": "Correo de tu cuenta Smart Oil Gauge."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.com",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.com"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Password of your Smart Oil Gauge account.",
+        "fr": "Mot de passe de votre compte Smart Oil Gauge.",
+        "de": "Passwort deines Smart-Oil-Gauge-Kontos.",
+        "es": "Contraseña de tu cuenta Smart Oil Gauge."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds. The gauge uploads about once an hour.",
+        "fr": "Fréquence de lecture du cloud, en secondes. La jauge envoie une mesure environ toutes les heures.",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden. Das Messgerät sendet etwa stündlich.",
+        "es": "Frecuencia de lectura de la nube, en segundos. El medidor envía datos cada hora aproximadamente."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 3600,
+      "min": 300,
+      "max": 86400
+    },
+    {
+      "key": "low_level_threshold",
+      "type": "number",
+      "label": {
+        "en": "Low level threshold (%)",
+        "fr": "Seuil de niveau bas (%)",
+        "de": "Schwelle für niedrigen Stand (%)",
+        "es": "Umbral de nivel bajo (%)"
+      },
+      "description": {
+        "en": "Below this fill percentage, the \"Tank level low\" scene trigger fires.",
+        "fr": "Sous ce pourcentage de remplissage, le déclencheur « Niveau de cuve bas » se déclenche.",
+        "de": "Unter diesem Füllstand wird der Szenen-Auslöser „Tankstand niedrig“ ausgelöst.",
+        "es": "Por debajo de este porcentaje se activa el disparador «Nivel de depósito bajo»."
+      },
+      "required": false,
+      "default": 20,
+      "min": 1,
+      "max": 99
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 45
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "tank_low",
+      "label": {
+        "en": "Tank level low",
+        "fr": "Niveau de cuve bas",
+        "de": "Tankstand niedrig",
+        "es": "Nivel de depósito bajo"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A tank dropped below the low level threshold.",
+        "fr": "Une cuve est passée sous le seuil de niveau bas.",
+        "de": "Ein Tank ist unter die Schwelle für niedrigen Stand gefallen.",
+        "es": "Un depósito ha bajado del umbral de nivel bajo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Tank",
+            "fr": "Cuve",
+            "de": "Tank",
+            "es": "Depósito"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "tank_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Tank name",
+            "fr": "Nom de la cuve",
+            "de": "Tankname",
+            "es": "Nombre del depósito"
+          }
+        },
+        {
+          "key": "level_percent",
+          "type": "number",
+          "label": {
+            "en": "Level (%)",
+            "fr": "Niveau (%)",
+            "de": "Stand (%)",
+            "es": "Nivel (%)"
+          }
+        },
+        {
+          "key": "volume_liters",
+          "type": "number",
+          "label": {
+            "en": "Volume (L)",
+            "fr": "Volume (L)",
+            "de": "Volumen (L)",
+            "es": "Volumen (L)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "gauge_offline",
+      "label": {
+        "en": "Gauge offline",
+        "fr": "Jauge hors ligne",
+        "de": "Messgerät offline",
+        "es": "Medidor sin conexión"
+      },
+      "description": {
+        "en": "A gauge stopped reporting and the service shows it offline.",
+        "fr": "Une jauge ne remonte plus de mesure : le service la voit hors ligne.",
+        "de": "Ein Messgerät meldet nichts mehr und der Dienst zeigt es offline.",
+        "es": "Un medidor dejó de informar y el servicio lo muestra sin conexión."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Tank",
+            "fr": "Cuve",
+            "de": "Tank",
+            "es": "Depósito"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "tank_name",
+          "type": "string",
+          "label": {
+            "en": "Tank name",
+            "fr": "Nom de la cuve",
+            "de": "Tankname",
+            "es": "Nombre del depósito"
+          }
+        },
+        {
+          "key": "last_read",
+          "type": "string",
+          "label": {
+            "en": "Last read",
+            "fr": "Dernière lecture",
+            "de": "Letzte Messung",
+            "es": "Última lectura"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_tanks",
+      "label": {
+        "en": "Refresh the tank levels",
+        "fr": "Actualiser les niveaux de cuve",
+        "de": "Tankstände aktualisieren",
+        "es": "Actualizar los niveles"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the Smart Oil Gauge cloud now.",
+        "fr": "Lit le cloud Smart Oil Gauge maintenant.",
+        "de": "Liest jetzt die Smart-Oil-Gauge-Cloud.",
+        "es": "Lee la nube de Smart Oil Gauge ahora."
+      },
+      "timeout_seconds": 45,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "tank_count",
+          "type": "number",
+          "label": {
+            "en": "Tanks found",
+            "fr": "Cuves trouvées",
+            "de": "Gefundene Tanks",
+            "es": "Depósitos encontrados"
+          }
+        },
+        {
+          "key": "lowest_level_percent",
+          "type": "number",
+          "label": {
+            "en": "Lowest level (%)",
+            "fr": "Niveau le plus bas (%)",
+            "de": "Niedrigster Stand (%)",
+            "es": "Nivel más bajo (%)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "tank_levels",
+      "label": {
+        "en": "Oil tanks",
+        "fr": "Cuves de fioul",
+        "de": "Öltanks",
+        "es": "Depósitos de gasóleo"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Level, volume and gauge health of your tanks, with a refresh button.",
+        "fr": "Niveau, volume et état de la jauge de vos cuves, avec un bouton actualiser.",
+        "de": "Stand, Volumen und Messgerätestatus deiner Tanks, mit Aktualisieren-Taste.",
+        "es": "Nivel, volumen y estado del medidor de tus depósitos, con botón de actualizar."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 45
     }
   ]
 }
